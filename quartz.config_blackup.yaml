@@ -1,0 +1,510 @@
+# yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
+# ==============================================================================
+# ไฟล์ตั้งค่าหลักของ Quartz v5.5 (quartz.config.yaml)
+# หมายเหตุ: ตัวเลือกที่ขึ้นต้นด้วย # คือค่าเพิ่มเติมที่ไม่ได้เปิดใช้งานไว้ (สามารถเอา # ออกเพื่อใช้งานได้)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. การตั้งค่าทั่วไป (Global Configuration)
+# ------------------------------------------------------------------------------
+configuration:
+  # ชื่อเว็บไซต์หลัก (แสดงบนแท็บเบราว์เซอร์, Header, และ RSS)
+  pageTitle: Akachia 🌱
+
+  # ข้อความต่อท้ายชื่อหน้าเว็บในแท็บเบราว์เซอร์ (เช่น " | Akachia")
+  pageTitleSuffix: ""
+
+  # เปิดใช้งาน Single-Page Application (SPA) เพื่อเปลี่ยนหน้าได้ลื่นไหลโดยไม่โหลดหน้าใหม่ทั้งหมด
+  # ค่าที่ใช้ได้: true | false
+  enableSPA: false
+
+  # แสดงหน้าต่าง Popover ตัวอย่างเนื้อหาแบบ Wikipedia เมื่อนำเมาส์ไปชี้ที่ลิงก์ภายในเว็บ
+  # ค่าที่ใช้ได้: true | false
+  enablePopovers: true
+
+  # [เพิ่มเติม] การโหลดหน้าล่วงหน้า (Prefetch) ก่อนคลิกลิงก์ เพื่อให้เปิดหน้าได้ทันที
+  # ค่าที่ใช้ได้: "viewport" (ค่าเริ่มต้น: โหลดลิงก์ที่เห็นบนจอ/ตอนว่าง) | "hover" (โหลดเมื่อชี้เมาส์) | "off" (ปิด)
+  # prefetch: viewport
+
+  # การตั้งค่า Analytics (ระบบเก็บสถิติผู้เข้าชม)
+  # ค่า provider ที่รองรับใน Quartz 5.5:
+  # - plausible (อาจเพิ่ม host: "https://..." ได้)
+  # - google (ต้องระบุ tagId: "G-XXXXXXXXXX")
+  # - umami (ต้องระบุ websiteId, อาจเพิ่ม host, script)
+  # - goatcounter (ต้องระบุ websiteId, อาจเพิ่ม host, scriptSrc)
+  # - posthog (ต้องระบุ apiKey, อาจเพิ่ม apiHost, uiHost, personProfiles: always|never|identified_only)
+  # - tinylytics (ต้องระบุ siteId)
+  # - cabin (อาจเพิ่ม host)
+  # - clarity (อาจเพิ่ม projectId)
+  # - matomo (ต้องระบุ host, siteId)
+  # - vercel (ไม่ต้องระบุค่าเพิ่ม)
+  # - rybbit (ต้องระบุ siteId, อาจเพิ่ม host)
+  # - null (ปิดการใช้งาน Analytics)
+  analytics:
+    provider: plausible
+
+  # ภาษาและรูปแบบวันที่ของเว็บไซต์ (ตามมาตรฐาน BCP 47 เช่น th-TH, en-US, ja-JP)
+  locale: th-TH
+
+  # URL หลักของเว็บไซต์ (ไม่ต้องใส่ https:// นำหน้า) ใช้สำหรับสร้าง CNAME, Sitemap และ RSS
+  baseUrl: deemonituz.github.io/akachia
+
+  # รูปแบบไฟล์หรือโฟลเดอร์ (Glob patterns) ที่ไม่ต้องการให้นำมาสร้างเป็นหน้าเว็บหรือค้นหา
+  ignorePatterns:
+    - private
+    - templates
+    - .obsidian
+
+  # การตั้งค่าธีม ฟอนต์ และชุดสี
+  theme:
+    # แหล่งที่มาของฟอนต์: googleFonts | local
+    fontOrigin: googleFonts
+    # แคชฟอนต์ผ่าน CDN เพื่อความรวดเร็วในการโหลด (true | false)
+    cdnCaching: true
+    # ชื่อฟอนต์สำหรับส่วนต่างๆ
+    typography:
+      header: Schibsted Grotesk  # ฟอนต์หัวข้อ (H1-H6)
+      body: Source Sans Pro      # ฟอนต์เนื้อหาหลัก
+      code: IBM Plex Mono        # ฟอนต์สำหรับโค้ด
+    # ชุดสีสำหรับโหมดสว่าง (lightMode) และโหมดมืด (darkMode)
+    colors:
+      lightMode:
+        light: "#faf8f8"              # สีพื้นหลังหลัก
+        lightgray: "#e5e5e5"          # สีเส้นขอบ, พื้นหลังโค้ด/กล่องค้นหา
+        gray: "#727272"               # สีตัวอักษรรอง, เส้นกราฟ
+        darkgray: "#4e4e4e"           # สีเนื้อหาข้อความหลัก
+        dark: "#2b2b2b"               # สีหัวข้อและไอคอน
+        secondary: "#284b63"          # สีลิงก์และจุดเน้นหลัก
+        tertiary: "#587971"           # สีเมื่อชี้เมาส์ (Hover) และโหนดกราฟที่เลือก
+        highlight: rgba(143, 159, 169, 0.15) # สีพื้นหลังไฮไลต์ลิงก์ภายใน
+        textHighlight: "#fff23688"    # สีไฮไลต์ข้อความ (==text==)
+      darkMode:
+        light: "#161618"
+        lightgray: "#393639"
+        gray: "#7f7f7f"
+        darkgray: "#d4d4d4"
+        dark: "#ebebec"
+        secondary: "#7b97aa"
+        tertiary: "#84a59d"
+        highlight: rgba(143, 159, 169, 0.15)
+        textHighlight: "#b3aa0288"
+
+  # การตั้งค่าการจัดการลิงก์ภายใน (Built-in links)
+  links:
+    # วิธีแปลงลิงก์ Markdown/Wikilink:
+    # - shortest (ค่าเริ่มต้น: ชื่อไฟล์สั้นที่สุดแบบ Obsidian)
+    # - relative (อ้างอิงตามพาธสัมพัทธ์)
+    # - absolute (อ้างอิงจาก root ของ vault)
+    markdownLinkResolution: shortest
+    # [เพิ่มเติม] ตัวเลือกอื่น:
+    # enabled: true          # เปิด/ปิดระบบจัดการลิงก์ในตัว
+    # openLinksInNewTab: false # เปิดลิงก์ภายนอกในแท็บใหม่หรือไม่
+    # lazyLoad: false        # โหลดรูปภาพ/iframe แบบ Lazy Load หรือไม่
+    # prettyLinks: true      # ทำความสะอาด URL ให้สวยงาม
+
+  # การตั้งค่าดัชนีเนื้อหา (Built-in contentIndex)
+  contentIndex:
+    enableSiteMap: true      # สร้างไฟล์ sitemap.xml สำหรับ SEO
+    enableRSS: true          # สร้างไฟล์ index.xml สำหรับ RSS Feed
+    # [เพิ่มเติม] ตัวเลือกอื่น:
+    # rssLimit: 10           # จำนวนบทความสูงสุดใน RSS Feed
+    # rssFullHtml: false     # ใส่เนื้อหา HTML เต็มรูปแบบลงใน RSS หรือไม่
+    # includeEmptyFiles: true # รวมไฟล์ที่ไม่มีเนื้อหาลงในดัชนีหรือไม่
+
+  # [เพิ่มเติม] การตั้งค่า Frontmatter ในตัว (Built-in frontmatter)
+  # frontmatter:
+  #   enabled: true
+  #   delimiters: "---"      # ตัวคั่น Frontmatter (เช่น "---" หรือ ["---", "---"])
+  #   language: yaml         # ภาษาของ Frontmatter: yaml | toml
+
+  # [เพิ่มเติม] การจัดการไฟล์ร่าง (Built-in drafts) หน้าที่มี `draft: true` จะไม่ถูกเผยแพร่
+  # drafts:
+  #   enabled: true
+
+  # [เพิ่มเติม] การโหลดฟอนต์ในตัว (Built-in fonts)
+  # fonts:
+  #   enabled: true
+
+  # [เพิ่มเติม] ควบคุมการคัดลอกไฟล์ Asset (รูปภาพ, PDF ฯลฯ) ไปยังโฟลเดอร์ public/
+  # ค่าที่ใช้ได้: "all" (ค่าเริ่มต้น: คัดลอกทั้งหมด) | "referenced" (คัดลอกเฉพาะไฟล์ที่ถูกอ้างอิงในหน้าที่เผยแพร่)
+  # publishAssets: all
+
+  # [เพิ่มเติม] การตั้งค่าการสร้าง URL Slug
+  # slugs:
+  #   stripDiacritics: false # ตัดเครื่องหมายวรรณยุกต์/สัญลักษณ์พิเศษออกจาก URL หรือไม่ (ค่าเริ่มต้น: false)
+
+# ------------------------------------------------------------------------------
+# 2. ปลั๊กอินและคอมโพเนนต์ (Plugins)
+# โครงสร้างแต่ละรายการ:
+# - source: ชื่อแพ็กเกจปลั๊กอิน
+#   enabled: true | false (เปิด/ปิดการใช้งาน)
+#   order: ตัวเลข (ลำดับการทำงานของ Transformer ยิ่งน้อยยิ่งทำงานก่อน)
+#   options: { ... } (ค่าตั้งค่าเฉพาะของปลั๊กอินนั้นๆ)
+#   layout: (กำหนดตำแหน่งการแสดงผลบนหน้าเว็บ สำหรับปลั๊กอินที่เป็น Component)
+#     position: left | right | beforeBody | afterBody | footer
+#     priority: ตัวเลข (ลำดับการเรียงในตำแหน่งนั้นๆ ยิ่งน้อยยิ่งอยู่บน/ซ้าย)
+#     display: all | mobile-only | desktop-only (แสดงผลเฉพาะอุปกรณ์)
+#     condition: not-index | ... (เงื่อนไขการแสดงผล)
+#     group: ชื่อกลุ่ม (เช่น toolbar เพื่อจัดเรียงรวมกัน)
+#     groupOptions: { grow: true | false }
+# ------------------------------------------------------------------------------
+plugins:
+  # ดึงวันที่สร้างและวันที่แก้ไขล่าสุดของบทความ
+  - source: "@quartz-community/created-modified-date"
+    enabled: true
+    options:
+      defaultDateType: modified # ค่าหลักที่ใช้แสดง: created | modified | published
+      priority:                 # ลำดับความสำคัญของแหล่งข้อมูลวันที่
+        - frontmatter
+        - git
+        - filesystem
+    order: 10
+
+  # ไฮไลต์โค้ด (Syntax Highlighting)
+  - source: "@quartz-community/syntax-highlighting"
+    enabled: true
+    options:
+      theme:                    # ธีมสีโค้ด (อ้างอิงจาก Shiki themes)
+        light: github-light
+        dark: github-dark
+      keepBackground: false     # ใช้สีพื้นหลังของธีมโค้ดเองหรือไม่
+    order: 20
+
+  # รองรับไวยากรณ์ Obsidian Flavored Markdown (OFM)
+  - source: "@quartz-community/obsidian-flavored-markdown"
+    enabled: true
+    options:
+      enableInHtmlEmbed: false    # แปลง OFM ภายใน HTML embed หรือไม่
+      enableCheckbox: true        # รองรับ Checkbox (- [ ] / - [x])
+      comments: true              # ซ่อนคอมเมนต์แบบ %%comment%%
+      highlight: true             # รองรับไฮไลต์ ==text==
+      wikilinks: true             # รองรับลิงก์แบบ [[Page]]
+      callouts: true              # รองรับกล่อง Callout (> [!note])
+      mermaid: true               # รองรับแผนภาพ Mermaid
+      parseTags: true             # แปลง #tag เป็นลิงก์แท็ก
+      parseBlockReferences: true  # รองรับการอ้างอิงบล็อก (^block-id)
+      enableYouTubeEmbed: true    # แปลงลิงก์ YouTube เป็นวิดีโอฝังตัว
+      enableVideoEmbed: true      # รองรับการฝังไฟล์วิดีโอ
+    order: 40
+
+  # รองรับไวยากรณ์ GitHub Flavored Markdown (ตาราง, ขีดฆ่า, Autolink ฯลฯ)
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
+
+  # สารบัญบทความ (Table of Contents)
+  - source: "@quartz-community/table-of-contents"
+    enabled: true
+    order: 50
+    layout:
+      position: right
+      priority: 30
+
+  # สร้างคำอธิบายหน้าเว็บ (Meta Description) อัตโนมัติจากเนื้อหา
+  - source: "@quartz-community/description"
+    enabled: true
+    order: 70
+
+  # แสดงผลสมการคณิตศาสตร์ LaTeX
+  - source: "@quartz-community/latex"
+    enabled: true
+    options:
+      renderEngine: katex # ตัวเรนเดอร์: katex | mathjax | typst
+    order: 80
+
+  # รองรับการอ้างอิงทางวิชาการ (BibTeX / Citations)
+  - source: "@quartz-community/citations"
+    enabled: false
+    order: 85
+
+  # รองรับไฟล์ Markdown ที่ส่งออกจาก ox-hugo
+  - source: "@quartz-community/ox-hugo"
+    enabled: false
+    order: 91
+
+  # รองรับไวยากรณ์จาก Roam Research
+  - source: "@quartz-community/roam"
+    enabled: false
+    order: 92
+
+  # ธีมเสริมจากชุมชน (@quartz-themes/core)
+  - source: "@quartz-themes/core"
+    enabled: true
+    options:
+      theme: its-theme        # ชื่อธีม (เช่น its-theme)
+      mode: both              # โหมดที่รองรับ: light | dark | both
+      variation: ttrpg-dnd    # รูปแบบย่อยของธีม
+
+  # เผยแพร่เฉพาะหน้าที่มี `publish: true` ใน Frontmatter เท่านั้น
+  - source: "@quartz-community/explicit-publish"
+    enabled: false
+
+  # ซ่อนหน้าที่มี `unlisted: true` ออกจากรายการค้นหา, Explorer และ Sitemap (แต่เข้าผ่านลิงก์ตรงได้)
+  - source: "@quartz-community/unlisted-pages"
+    enabled: true
+    options: {}
+    order: 45
+
+  # เข้ารหัสหน้าเว็บด้วยรหัสผ่าน (ใส่ `password: "..."` ใน Frontmatter)
+  - source: "@quartz-community/encrypted-pages"
+    enabled: true
+    options:
+      iterations: 600000
+      passwordField: password
+      unlistWhenEncrypted: false
+      outputPath: static/encryptedContentIndex.json
+
+  # แสดงหน้าเว็บซ้อนกันแนวนอน (แบบ Andy Matuschak / Stacked Notes)
+  - source: "@quartz-community/stacked-pages"
+    enabled: false
+    layout:
+      position: afterBody
+      priority: 50
+      display: all
+
+  # สร้างหน้า Redirect สำหรับ `aliases` ใน Frontmatter
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
+
+  # รองรับลิงก์แบบสั้น (Short Permalinks)
+  - source: "@quartz-community/short-permalinks"
+    enabled: true
+    options:
+      optIn: true
+    layout:
+      position: beforeBody
+      priority: 25
+
+  # สร้างไอคอนเว็บไซต์ (Favicon)
+  - source: "@quartz-community/favicon"
+    enabled: true
+
+  # สร้างรูปภาพตัวอย่างอัตโนมัติเวลาแชร์ลิงก์ (Open Graph Image)
+  - source: "@quartz-community/og-image"
+    enabled: true
+
+  # สร้างไฟล์ CNAME สำหรับ Custom Domain บน GitHub Pages
+  - source: "@quartz-community/cname"
+    enabled: true
+
+  # รองรับการแสดงผลไฟล์ .canvas ของ Obsidian
+  - source: "@quartz-community/canvas-page"
+    enabled: true
+
+  # ตัวสร้างหน้าบทความทั่วไป (Content Page)
+  - source: "@quartz-community/content-page"
+    enabled: true
+
+  # ตัวสร้างหน้าสารบัญโฟลเดอร์ (Folder Page)
+  - source: "@quartz-community/folder-page"
+    enabled: true
+
+  # ตัวสร้างหน้ารวมแท็ก (Tag Page)
+  - source: "@quartz-community/tag-page"
+    enabled: true
+
+  # แถบเมนูนำทางโฟลเดอร์และไฟล์ด้านข้าง (Explorer)
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      sort:
+        - by: folder
+          direction: desc
+        - by: title
+    layout:
+      position: left
+      priority: 50
+
+  # กราฟความสัมพันธ์ระหว่างหน้าเว็บ (Graph View)
+  - source: "@quartz-community/graph"
+    enabled: true
+    layout:
+      position: right
+      priority: 10
+
+  # ช่องค้นหาเนื้อหา (Search)
+  - source: "@quartz-community/search"
+    enabled: true
+    layout:
+      position: left
+      priority: 20
+      group: toolbar
+      groupOptions:
+        grow: true
+
+  # แสดงรายการหน้าที่ลิงก์มาหาหน้านี้ (Backlinks)
+  - source: "@quartz-community/backlinks"
+    enabled: true
+    layout:
+      position: right
+      priority: 50
+
+  # แสดงชื่อเรื่องของบทความ (Article Title)
+  - source: "@quartz-community/article-title"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 10
+
+  # แสดงข้อมูลเมตาของบทความ เช่น วันที่ และเวลาในการอ่าน (Content Meta)
+  - source: "@quartz-community/content-meta"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 20
+
+  # แสดงรายการแท็กของบทความ (Tag List)
+  - source: "@quartz-community/tag-list"
+    enabled: false
+    layout:
+      position: beforeBody
+      priority: 30
+
+  # แสดงชื่อเว็บไซต์หลัก (Page Title)
+  - source: "@quartz-community/page-title"
+    enabled: true
+    layout:
+      position: left
+      priority: 10
+
+  # ปุ่มสลับโหมดสว่าง/มืด (Darkmode Toggle)
+  - source: "@quartz-community/darkmode"
+    enabled: true
+    layout:
+      position: left
+      priority: 30
+      group: toolbar
+
+  # ปุ่มโหมดอ่าน (Reader Mode) ซ่อนแถบข้างเพื่อให้อ่านสะดวก
+  - source: "@quartz-community/reader-mode"
+    enabled: true
+    layout:
+      position: left
+      priority: 35
+      group: toolbar
+
+  # แถบแสดงตำแหน่งหน้าปัจจุบัน (Breadcrumbs)
+  - source: "@quartz-community/breadcrumbs"
+    enabled: true
+    layout:
+      position: beforeBody
+      priority: 5
+      condition: not-index # ไม่แสดงในหน้าแรก (index)
+
+  # ระบบคอมเมนต์ (เช่น Giscus)
+  - source: "@quartz-community/comments"
+    enabled: true
+    options:
+      provider: giscus
+      options:
+        repo: "DeeMoNituz/akachia"
+        repoId: "R_kgDOWQVQ5g"
+        category: "Announcements"
+        categoryId: "DIC_kwDOWQVQ5s4DNRSs"
+        mapping: "pathname"
+        strict: true
+        reactionsEnabled: true
+        inputPosition: "top"
+        lang: "th"
+                # ใช้ 3 บรรทัดนี้เพื่อดึงธีมสำเร็จรูปของ Giscus มาใช้ใน Quartz 5:
+        themeUrl: "https://giscus.app/themes"
+        lightTheme: "light"
+        darkTheme: "dark"
+      position: afterBody
+      priority: 10
+
+  # ส่วนท้ายของเว็บไซต์ (Footer)
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      message: "© 2027 Akachia. All rights reserved."
+      links:
+        GitHub: https://github.com/jackyzha0/quartz
+        Discord Community: https://discord.gg/cRFFHYye7t
+    layout:
+      position: footer
+      priority: 50
+
+  # แสดงรายการบันทึกล่าสุด (Recent Notes)
+  - source: "@quartz-community/recent-notes"
+    enabled: false
+
+  # ตัวเว้นระยะห่าง (Spacer) ใช้จัดเลย์เอาต์บนมือถือ
+  - source: "@quartz-community/spacer"
+    enabled: true
+    options: {}
+    order: 25
+    layout:
+      position: left
+      priority: 25
+      display: mobile-only # แสดงเฉพาะบนหน้าจอมือถือ
+
+  # รองรับหน้า Obsidian Bases (.base)
+  - source: "@quartz-community/bases-page"
+    enabled: true
+    options: {}
+    order: 50
+
+  # แสดงตาราง Properties จาก Frontmatter ของโน้ต
+  - source: "@quartz-community/note-properties"
+    enabled: true
+    options:
+      includeAll: false         # แสดง Property ทั้งหมดหรือไม่
+      includedProperties:       # รายชื่อ Property ที่ต้องการให้แสดง
+        # - description
+        - tags
+        # - aliases
+      excludedProperties: []    # รายชื่อ Property ที่ต้องการซ่อน
+      hidePropertiesView: false # ซ่อนมุมมอง Properties หรือไม่
+    order: 5
+    layout:
+      position: beforeBody
+      priority: 15
+      display: all
+
+  # ปลั๊กอินแผนที่ Leaflet สำหรับ Obsidian Bases
+  - source: github:Requiae/quartz-leaflet-bases-plugin
+    enabled: true
+    options:
+      enableCopyTool: false
+
+  # รองรับการแสดงผลไฟล์ภาพวาด Excalidraw (.excalidraw / .excalidraw.md)
+  - source: "@quartz-community/obsidian-plugin-excalidraw"
+    enabled: true
+    options:
+      enableInteraction: true # อนุญาตให้ซูม/เลื่อนดูภาพได้
+      darkMode: auto          # ปรับสีตามโหมดมืดอัตโนมัติ: auto | true | false
+      exportPadding: 20       # ระยะขอบรอบภาพ (px)
+    order: 50
+
+# ------------------------------------------------------------------------------
+# 3. การตั้งค่าเลย์เอาต์ (Layout Configuration)
+# ------------------------------------------------------------------------------
+layout:
+  # กำหนดกลุ่มของคอมโพเนนต์ (เช่น จัดปุ่มค้นหา, Darkmode, Reader Mode ให้อยู่แถวเดียวกัน)
+  groups:
+    toolbar:
+      priority: 35
+      direction: row # จัดเรียงแนวนอน: row | column
+      gap: 0.5rem    # ระยะห่างระหว่างคอมโพเนนต์ในกลุ่ม
+
+  # ปรับแต่งเลย์เอาต์แยกตามประเภทของหน้าเว็บ
+  byPageType:
+    "404":                  # หน้าไม่พบข้อมูล (404 Not Found)
+      positions:
+        beforeBody: []
+        left: []
+        right: []
+    content: {}             # หน้าบทความทั่วไป
+    folder:                 # หน้าสารบัญโฟลเดอร์
+      exclude:
+        - reader-mode       # ซ่อนปุ่ม Reader Mode ในหน้าโฟลเดอร์
+      positions:
+        right: []           # ซ่อนแถบด้านขวา
+    tag:                    # หน้าหน้ารวมแท็ก
+      exclude:
+        - reader-mode
+      positions:
+        right: []
+    canvas: {}              # หน้า Obsidian Canvas
+    bases: {}               # หน้า Obsidian Bases
